@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瞬看 - 发现你喜欢的视频</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="s0">
+<div id="app">
+  <header id="topbar">
+    <div class="left">
+      <button class="icon-btn" id="menuBtn" data-svg="menu"></button>
+      <a class="logo" id="logo" href="javascript:void(0)">
+        <span class="logo-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="logo-text" id="logoText">瞬看</span>
+      </a>
+    </div>
+    <form class="search" id="searchForm" autocomplete="off">
+      <input id="searchInput" placeholder="搜索">
+      <button type="submit" class="search-btn" data-svg="search"></button>
+      <div id="suggest" class="suggest"></div>
+    </form>
+    <div class="right">
+      <button class="icon-btn" id="uploadBtn" data-svg="upload"></button>
+      <button class="icon-btn" id="bellBtn"><span data-svg="bell"></span><span id="badge" class="badge">3</span></button>
+      <div class="avatar" id="avatar">访</div>
+    </div>
+    <div id="notifPanel" class="notif-panel"></div>
+  </header>
+
+  <div id="layout">
+    <nav id="sidebar"></nav>
+    <main id="main">
+      <div id="chips"></div>
+      <div id="banner"></div>
+      <div id="grid"></div>
+    </main>
+  </div>
+
+  <section id="watch" style="display:none">
+    <div class="watch-main">
+      <button id="backBtn" class="back-btn">← 返回首页</button>
+      <div class="player" id="player">
+        <canvas id="playerCanvas" width="960" height="540"></canvas>
+        <div class="spinner" id="spinner"></div>
+        <div class="subtitle" id="subtitle"></div>
+        <div class="controls">
+          <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+          <div class="ctl-row">
+            <button class="ctl" id="playBtn" data-svg="pause"></button>
+            <button class="ctl" data-svg="volume"></button>
+            <span id="timeLbl">0:00 / 0:00</span>
+            <span class="spacer"></span>
+            <button class="ctl" id="fsBtn" data-svg="fullscreen"></button>
+          </div>
+        </div>
+      </div>
+      <h1 id="wTitle"></h1>
+      <div class="channel-row">
+        <div class="ch-av big" id="wAv"></div>
+        <div class="ch-info"><div id="wCh" class="ch-title"></div><div id="wSubs" class="muted small"></div></div>
+        <button id="subBtn" class="sub-btn">订阅</button>
+        <span class="spacer"></span>
+        <div class="pill-group">
+          <button class="pill" id="likeBtn"><span data-svg="like"></span><span id="likeCount">1.2万</span></button>
+          <button class="pill" id="dislikeBtn"><span data-svg="dislike"></span></button>
+        </div>
+        <button class="pill" id="shareBtn"><span data-svg="share"></span>分享</button>
+      </div>
+      <div class="desc" id="wDesc"></div>
+      <div class="comments">
+        <h3 id="cCount"></h3>
+        <form id="commentForm" class="comment-form">
+          <div class="avatar small">访</div>
+          <input id="commentInput" placeholder="添加评论...">
+        </form>
+        <div id="commentList"></div>
+      </div>
+    </div>
+    <aside class="watch-side" id="recList"></aside>
+  </section>
+</div>
+
+<div id="toast"></div>
+<canvas id="fx-noise" width="240" height="135"></canvas>
+<div id="fx-scan"></div>
+<div id="fx-vignette"></div>
+<div id="fx-drips"></div>
+<div id="ghostCursor"></div>
+<div id="finale" style="display:none"><canvas id="finaleCanvas"></canvas><div id="finaleText"></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
